@@ -11,9 +11,29 @@ Le plus simple : le lien « Run » au-dessus de la méthode `main` (le driver My
 est ajouté automatiquement). En ligne de commande :
 
 ```bash
-javac -d out src/main/java/*.java
-java -cp "out:lib/*" Main
+javac -d out $(find src/main/java -name '*.java')
+java -cp "out:lib/*" be.ifapme.todo.Main
 ```
+
+## Organisation du code
+
+Un package de base (`be.ifapme.todo`), puis un dossier par rôle, et dedans un dossier par sujet
+métier quand il y en a plusieurs :
+
+```
+src/main/java/be/ifapme/todo/
+├── Main.java          ouvre la connexion, assemble les pièces, lance
+├── models/            les entités et leurs règles
+├── exceptions/        les erreurs métier
+├── repositories/      ranger et retrouver les données (le contrat, puis ses implémentations)
+├── actions/<sujet>/   un cas d'usage par classe, nommé par un verbe métier
+└── console/           ce que voit l'utilisateur (menu, saisie, affichage)
+```
+
+Les dépendances vont dans un seul sens : `console` → `actions` → `repositories` → `models`.
+
+La ligne `package ...;` en haut du fichier doit suivre le chemin du dossier. Un fichier
+créé depuis l'explorateur de VS Code la reçoit automatiquement.
 
 ## Ouvrir MySQL en ligne de commande
 
@@ -29,4 +49,4 @@ Depuis la machine hôte, dans ce dossier :
 docker compose down -v
 ```
 
-Le script `initdb/01-schema.sql` recrée la table et les données au prochain démarrage.
+Le script `initdb/01-task.sql` recrée la table et les données au prochain démarrage.
