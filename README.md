@@ -17,20 +17,21 @@ java -cp "out:lib/*" be.ifapme.todo.Main
 
 ## Organisation du code
 
-Un package de base (`be.ifapme.todo`), puis un dossier par rôle, et dedans un dossier par sujet
-métier quand il y en a plusieurs :
+Un package de base (`be.ifapme.todo`), puis **un dossier par module métier**, et dans chaque module
+un dossier par rôle :
 
 ```
 src/main/java/be/ifapme/todo/
-├── Main.java          ouvre la connexion, assemble les pièces, lance
-├── models/            les entités et leurs règles
-├── exceptions/        les erreurs métier
-├── repositories/      ranger et retrouver les données (le contrat, puis ses implémentations)
-├── actions/<sujet>/   un cas d'usage par classe, nommé par un verbe métier
-└── console/           ce que voit l'utilisateur (menu, saisie, affichage)
+├── Main.java              ouvre la connexion, assemble les pièces, lance
+└── <module>/              un module par sujet métier (ex. task)
+    ├── models/            les entités et leurs règles
+    ├── exceptions/        les erreurs métier
+    ├── repositories/      ranger et retrouver les données (le contrat, puis ses implémentations)
+    ├── actions/           un cas d'usage par classe, nommé par un verbe métier
+    └── console/           ce que voit l'utilisateur (menu, saisie, affichage)
 ```
 
-Les dépendances vont dans un seul sens : `console` → `actions` → `repositories` → `models`.
+Dans un module, les dépendances vont dans un seul sens : `console` → `actions` → `repositories` → `models`.
 
 La ligne `package ...;` en haut du fichier doit suivre le chemin du dossier. Un fichier
 créé depuis l'explorateur de VS Code la reçoit automatiquement.
